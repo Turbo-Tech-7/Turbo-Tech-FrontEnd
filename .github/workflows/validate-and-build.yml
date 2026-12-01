@@ -45,7 +45,7 @@ jobs:
         run: docker build --tag turbo-tech-web .
 
   publish:
-    if: ${{ (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch)) || (github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch) }}
+    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch) }}
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -95,7 +95,9 @@ jobs:
           context: ./Web/GaragemG52
           push: true
           tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+          labels: |
+            ${{ steps.meta.outputs.labels }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           build-args: |
             VITE_BACK_URL=${{ vars.VITE_BACK_URL }}
             VITE_ROBO_URL=${{ vars.VITE_ROBO_URL }}
