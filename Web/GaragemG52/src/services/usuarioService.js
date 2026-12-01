@@ -1,4 +1,4 @@
-import { useFetch } from "../hooks/UseFetch";
+import { useFetch } from "../hooks/useFetch";
 
 const useUsuarioService = () => {
   const { httpConfig, loading, error, data } = useFetch();
