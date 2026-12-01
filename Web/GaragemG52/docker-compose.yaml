@@ -1,6 +1,7 @@
 services:
   alb_01:
     image: nginx:alpine
+    pull_policy: missing
     container_name: alb_01
     ports:
       - "80:80"
