@@ -1,46 +1,49 @@
 services:
-  alb_01_01251142:
+  alb_01:
     image: nginx:alpine
-    container_name: alb_01_01251142
+    container_name: alb_01
     ports:
       - "80:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
-      - app_01_01251142
-      - app_02_01251142
-      - app_03_01251142
+      - app_01
+      - app_02
+      - app_03
     restart: unless-stopped
     networks:
-      - rede_01251142
+      - rede
 
-  app_01_01251142:
-    image: ghcr.io/turbo-tech-7/turbo-tech-web:latest
-    container_name: app_01_01251142
+  app_01:
+    image: turbo-tech-web:latest
+    pull_policy: never
+    container_name: app_01
     ports:
       - "8081:80"
     restart: unless-stopped
     networks:
-      - rede_01251142
+      - rede
 
-  app_02_01251142:
-    image: ghcr.io/turbo-tech-7/turbo-tech-web:latest
-    container_name: app_02_01251142
+  app_02:
+    image: turbo-tech-web:latest
+    pull_policy: never
+    container_name: app_02
     ports:
       - "8082:80"
     restart: unless-stopped
     networks:
-      - rede_01251142
+      - rede
 
-  app_03_01251142:
-    image: ghcr.io/turbo-tech-7/turbo-tech-web:latest
-    container_name: app_03_01251142
+  app_03:
+    image: turbo-tech-web:latest
+    pull_policy: never
+    container_name: app_03
     ports:
       - "8083:80"
     restart: unless-stopped
     networks:
-      - rede_01251142
+      - rede
 
 networks:
-  rede_01251142:
+  rede:
     driver: bridge

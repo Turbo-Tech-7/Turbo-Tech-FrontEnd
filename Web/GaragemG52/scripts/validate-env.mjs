@@ -37,6 +37,9 @@ for (const [key, value] of entries) {
   if (!value) {
     throw new Error(`${key} must have an example value in .envExample.`);
   }
+  if (!/^https?:\/\/\S+$/i.test(value)) {
+    throw new Error(`${key} must be an HTTP or HTTPS URL in .envExample.`);
+  }
   if (/PASSWORD|TOKEN|SECRET/i.test(key) && !value.startsWith("replace-me")) {
     throw new Error(`${key} must use a replace-me placeholder in .envExample.`);
   }
@@ -45,29 +48,31 @@ for (const [key, value] of entries) {
 const dockerIgnore = readFileSync(resolve(".dockerignore"), "utf8")
   .split(/\r?\n/)
   .map((line) => line.trim());
-if (!dockerIgnore.includes(".env")) {
-  throw new Error(".dockerignore must exclude .env.");
+if (!dockerIgnore.includes(".env") || !dockerIgnore.includes(".env.*")) {
+  throw new Error(".dockerignore must exclude .env and .env.* files.");
 }
 
-try {
-  execFileSync("git", ["check-ignore", "--quiet", "--", ".env"], {
-    stdio: "ignore",
-  });
-} catch (error) {
-  if (error.status !== 1) {
-    throw error;
+for (const envFile of [".env", ".env.local", ".env.production"]) {
+  try {
+    execFileSync("git", ["check-ignore", "--quiet", "--", envFile], {
+      stdio: "ignore",
+    });
+  } catch (error) {
+    if (error.status !== 1) {
+      throw error;
+    }
+    throw new Error(`${envFile} must be ignored by Git.`);
   }
-  throw new Error(".env must be ignored by Git.");
-}
 
-try {
-  execFileSync("git", ["ls-files", "--error-unmatch", "--", ".env"], {
-    stdio: "ignore",
-  });
-  throw new Error(".env must not be tracked by Git.");
-} catch (error) {
-  if (error.status !== 1) {
-    throw error;
+  try {
+    execFileSync("git", ["ls-files", "--error-unmatch", "--", envFile], {
+      stdio: "ignore",
+    });
+    throw new Error(`${envFile} must not be tracked by Git.`);
+  } catch (error) {
+    if (error.status !== 1) {
+      throw error;
+    }
   }
 }
 
