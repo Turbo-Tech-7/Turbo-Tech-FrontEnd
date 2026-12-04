@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 name: Validate frontend
+=======
+name: Validate and build Docker image
+>>>>>>> b6c8cd709a3c4737cb2be03c237cba86d07d9f63
 
 on:
   push:
@@ -25,6 +29,7 @@ jobs:
           cache: npm
           cache-dependency-path: Web/GaragemG52/package-lock.json
 
+<<<<<<< HEAD
       - name: Install dependencies
         run: npm ci
 
@@ -36,3 +41,45 @@ jobs:
 
       - name: Build frontend
         run: npm run build
+=======
+      - name: Scan for hard-coded secrets
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/repo" \
+            zricethezav/gitleaks:v8.24.3 \
+            detect --source=/repo/Web/GaragemG52 --no-git --redact --exit-code 1
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate environment example
+        run: npm run validate:env
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+
+      - name: Create temporary build environment
+        run: |
+          printf 'VITE_BACK_URL=%s\n' 'http://backend.example.test' > .env
+          printf 'VITE_ROBO_URL=%s\n' 'http://robot.example.test' >> .env
+
+      - name: Build Compose image for validation
+        run: bash build-image.sh
+
+      - name: Start Compose stack
+        run: docker compose up --detach --no-build
+
+      - name: Verify frontend through the load balancer
+        run: curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 2 --output /dev/null http://127.0.0.1/
+
+      - name: Stop Compose stack
+        if: always()
+        run: docker compose down --remove-orphans
+
+      - name: Remove temporary build environment
+        if: always()
+        run: rm -f .env
+>>>>>>> b6c8cd709a3c4737cb2be03c237cba86d07d9f63

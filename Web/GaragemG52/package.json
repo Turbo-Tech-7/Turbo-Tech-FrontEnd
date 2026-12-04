@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+<<<<<<< HEAD
     "check:imports": "node scripts/check-import-casing.mjs",
+=======
+    "validate:env": "node scripts/validate-env.mjs",
+>>>>>>> b6c8cd709a3c4737cb2be03c237cba86d07d9f63
     "preview": "vite preview",
     "host": "vite --host"
   },
