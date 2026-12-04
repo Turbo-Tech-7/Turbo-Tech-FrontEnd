@@ -1,13 +1,6 @@
-import { Navigate, Outlet } from "react-router-dom";
-import { getAuthToken } from "../../services/authstorage";
+import { Outlet } from "react-router-dom";
 
 const PrivateRoute = () => {
-  const token = getAuthToken();
-
-  // if (!token) {
-  //   return <Navigate to="/login" replace />;
-  // }
-
   return <Outlet />;
 };
 
