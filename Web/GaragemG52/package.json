@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "check:imports": "node scripts/check-import-casing.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "host": "vite --host"
   },
   "dependencies": {
     "react": "^19.2.0",
