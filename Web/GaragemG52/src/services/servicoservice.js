@@ -1,0 +1,29 @@
+import { useFetch } from "../hooks/usefetch";
+
+const useServicoService = () => {
+  const { httpConfig, loading, error, data } = useFetch();
+
+  return {
+    loading,
+    error,
+    data,
+    criar: async (servico) => httpConfig("POST", "servicos", servico),
+    buscarPorId: async (id) => httpConfig("GET", "servicos", null, null, id),
+    listar: async () => httpConfig("GET", "servicos"),
+    listarPorVeiculo: async (veiculoId) => httpConfig("GET", "servicos/por-veiculo", null, { veiculoId }),
+    atualizarStatus: async (id, status, motivoCancelamento = null) =>
+      httpConfig(
+        "PATCH",
+        "servicos",
+        null,
+        motivoCancelamento
+          ? { status, motivoCancelamento }
+          : { status },
+        `${id}/status`
+      ),
+    remover: async (id) => httpConfig("DELETE", "servicos", null, null, id),
+  };
+};
+
+export { useServicoService };
+export const servicoService = useServicoService;
