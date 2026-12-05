@@ -236,8 +236,6 @@
     box-sizing: border-box;
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 .cvo_row > .cvo_input,
 .cvo_row > .cvo_input_group,
 .cvo_row > .cvo_textarea {
@@ -410,9 +408,6 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
-=======
-=======
->>>>>>> 7e29c58ebae9c39077f696881d0d0d73eab2632b
 @media (max-width: 768px) {
     .cvo_container {
         box-sizing: border-box;
@@ -563,7 +558,3 @@
         text-align: left;
     }
 }
-<<<<<<< HEAD
->>>>>>> 5dc36d2b7c58d928e1237b9b9db0aa8dd9e378ea
-=======
->>>>>>> 7e29c58ebae9c39077f696881d0d0d73eab2632b
