@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-name: Validate frontend
-=======
-name: Validate and build Docker image
->>>>>>> b6c8cd709a3c4737cb2be03c237cba86d07d9f63
+name: Validate frontend and Docker image
 
 on:
   push:
@@ -29,19 +25,6 @@ jobs:
           cache: npm
           cache-dependency-path: Web/GaragemG52/package-lock.json
 
-<<<<<<< HEAD
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Check lowercase file and import paths
-        run: npm run check:imports
-
-      - name: Lint frontend
-        run: npm run lint
-
-      - name: Build frontend
-        run: npm run build
-=======
       - name: Scan for hard-coded secrets
         run: |
           docker run --rm \
@@ -54,6 +37,12 @@ jobs:
 
       - name: Validate environment example
         run: npm run validate:env
+
+      - name: Check lowercase file and import paths
+        run: npm run check:imports
+
+      - name: Lint frontend
+        run: npm run lint
 
       - name: Build frontend
         run: npm run build
@@ -73,7 +62,7 @@ jobs:
         run: docker compose up --detach --no-build
 
       - name: Verify frontend through the load balancer
-        run: curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 2 --output /dev/null http://127.0.0.1/
+        run: curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 2 --retry-max-time 30 --output /dev/null http://127.0.0.1/
 
       - name: Stop Compose stack
         if: always()
@@ -82,4 +71,3 @@ jobs:
       - name: Remove temporary build environment
         if: always()
         run: rm -f .env
->>>>>>> b6c8cd709a3c4737cb2be03c237cba86d07d9f63
